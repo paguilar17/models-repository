@@ -1,0 +1,46 @@
+---
+config:
+  eselayout: elk
+  look: handDrawn
+  theme: base
+---
+flowchart LR
+ subgraph USER["👤 User Layer"]
+        Uq0["📥 Descarga plantilla oficial<br><small>Desde carpeta templates</small>"]
+        U1["👩‍💻 Developer<br><small>Prepara mapeo semántico</small>"]
+        U2["🧩 Plantilla de mapeo<br><small>Define campos requeridos</small>"]
+  end
+ subgraph GIT["☁️ Source Control (Git)"]
+        G1[("📦 Repositorio")]
+        G2["🌿 Branch<br><small>Desde master</small>"]
+        G3["📤 Pull Request"]
+  end
+ subgraph VALIDATION["🧩 Validación Automática"]
+        WV1["🤖 Workflow Validador<br><small>Verifica estructura y reglas</small>"]
+        VDEC{"¿Validación OK?"}
+  end
+ subgraph GOV["🛡️ Gobierno de APIs"]
+        V1["👥 Revisión y aprobación del Pull Request"]
+  end
+ subgraph CICD["⚙️ CI/CD Pipeline"]
+        WA1["⚡ Workflow Aprobador<br><small>Procesa e integra cambios</small>"]
+  end
+ subgraph STORAGE["🗄️ Almacenamiento Final"]
+        S1[("📁 records<br><small>Evidencias / No repudio</small>")]
+        S2[("📂 normalized<br><small>Template transformado</small>")]
+        S3[("📘 templates<br><small>Template oficial actualizado</small>")]
+  end
+    U0 --> U1
+    U1 --> U2
+    U2 --> G2
+    G2 --> G1
+    G1 --> G3
+    G3 --> WV1
+    WV1 --> VDEC
+    VDEC -- ❌ No --> G3
+    VDEC -- ✅ Sí --> V1
+    V1 --> WA1
+    WA1 --> S1 & S2 & S3
+    n1[" "]
+
+    n1@{ icon: "fa:chart-bar", pos: "b"}
